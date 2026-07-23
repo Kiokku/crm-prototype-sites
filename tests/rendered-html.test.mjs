@@ -53,6 +53,8 @@ test("keeps the production prototype free of starter artifacts", async () => {
   assert.match(page, /screen === "transfer"/);
   assert.match(page, /驳回后的客户数据处理/);
   assert.match(page, /登录并获取角色/);
+  assert.match(page, /onBack=\{role === "admin" \? back : undefined\}/);
+  assert.match(page, /title="系统配置"[^>]*onBack=\{back\}/);
   assert.match(layout, /title:\s*"智行 CRM 移动端原型"/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);

@@ -474,10 +474,10 @@ function ReportsHub({ navigate }) {
   );
 }
 
-function PoolPage({ navigate, role }) {
+function PoolPage({ navigate, role, back }) {
   return (
     <div className="screen-scroll page-screen">
-      <TopBar title="公海客户" subtitle={role === "admin" ? "查看并分配给真实销售用户" : "领取或重新报备客户机会"} />
+      <TopBar title="公海客户" subtitle={role === "admin" ? "查看并分配给真实销售用户" : "领取或重新报备客户机会"} onBack={role === "admin" ? back : undefined} />
       <label className="search-box"><MagnifyingGlass size={19} /><input placeholder="搜索客户或区域" /></label>
       <div className="filter-row"><button className="active">全部</button><button>长期未跟进</button><button>驳回入公海</button></div>
       <section className="pool-list">
@@ -644,10 +644,10 @@ function SalesDetail({ person, back, flash }) {
   );
 }
 
-function DictionaryPage({ navigate }) {
+function DictionaryPage({ navigate, back }) {
   return (
     <div className="screen-scroll page-screen">
-      <TopBar title="系统配置" subtitle="数据字典与销售分组" />
+      <TopBar title="系统配置" subtitle="数据字典与销售分组" onBack={back} />
       <section className="settings-list">
         <button onClick={() => navigate("dictionary-detail", { type: "industry", title: "行业类别" })}><span><GearSix size={22} /><strong>行业类别</strong></span><small>7 项</small><CaretRight size={17} /></button>
         <button onClick={() => navigate("dictionary-detail", { type: "scale", title: "企业规模" })}><span><Buildings size={22} /><strong>企业规模</strong></span><small>4 项</small><CaretRight size={17} /></button>
@@ -858,7 +858,7 @@ export default function App() {
   } else if (screen === "report") {
     page = <ReportPage role={role} request={payload} back={back} complete={() => notify(payload?.mode === "reapply" ? "再次报备已提交审核" : "客户报备已提交审核", role === "admin" ? "home" : "reports")} />;
   } else if (screen === "pool") {
-    page = <PoolPage navigate={navigate} role={role} />;
+    page = <PoolPage navigate={navigate} role={role} back={back} />;
   } else if (screen === "pool-action") {
     page = <PoolActionPage request={payload} back={back} complete={() => notify("客户领取成功，已从公海移除", "customers")} />;
   } else if (screen === "transfer") {
@@ -872,7 +872,7 @@ export default function App() {
   } else if (screen === "sales-detail") {
     page = <SalesDetail person={payload || salesPeople[0]} back={back} flash={flash} />;
   } else if (screen === "dictionary") {
-    page = <DictionaryPage navigate={navigate} />;
+    page = <DictionaryPage navigate={navigate} back={back} />;
   } else if (screen === "dictionary-detail") {
     page = <DictionaryDetail config={payload || { type: "industry", title: "行业类别" }} back={back} flash={flash} />;
   } else if (screen === "stats") {
